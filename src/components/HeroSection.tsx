@@ -35,11 +35,11 @@ const HeroSection = () => {
 
           {/* Main Heading */}
           <h1 className="font-display text-5xl md:text-7xl lg:text-8xl leading-none mb-6 animate-slide-up">
-            <span className="text-foreground">PRECISION</span>
+            <span className="text-foreground">SHARDA</span>
             <br />
-            <span className="text-gradient-accent">ENGINEERING</span>
+            <span className="text-gradient-accent">ENGG</span>
             <br />
-            <span className="text-foreground">EXCELLENCE</span>
+            <span className="text-foreground">WORKS</span>
           </h1>
 
           {/* Description */}
