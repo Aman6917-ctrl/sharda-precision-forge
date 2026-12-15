@@ -1,194 +1,102 @@
-import { Helmet } from "react-helmet-async";
-import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
-import CTASection from "@/components/CTASection";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import latheImage from "@/assets/lathe-machine.jpg";
-import millingImage from "@/assets/milling-machine.jpg";
-import drillingImage from "@/assets/drilling-machine.jpg";
-import cuttingImage from "@/assets/cutting-machine.jpg";
+import { ArrowRight } from "lucide-react";
+import SiteLayout from "@/components/SiteLayout";
+import PageIntro from "@/components/PageIntro";
+import EnquiryBand from "@/components/EnquiryBand";
+import { otherServices, services } from "@/data/site";
 
-const Services = () => {
-  const services = [
-    {
-      title: "Lathe Machine Work",
-      description: "Our precision lathe operations deliver exceptional accuracy for cylindrical components. From turning and threading to boring and knurling, we handle projects of all complexities.",
-      features: [
-        "CNC & Conventional Turning",
-        "Threading (Internal & External)",
-        "Facing & Boring Operations",
-        "Taper Turning",
-        "Knurling & Grooving",
-      ],
-      image: latheImage,
-    },
-    {
-      title: "Milling Operations",
-      description: "Advanced milling capabilities for complex geometries and surface finishing. Our CNC milling centers ensure precision that meets international standards.",
-      features: [
-        "CNC Milling",
-        "Surface Milling",
-        "End Milling",
-        "Slot Milling",
-        "Profile Milling",
-      ],
-      image: millingImage,
-    },
-    {
-      title: "Drilling Services",
-      description: "High-precision drilling and boring for various materials. Our drilling services ensure accurate hole placement and sizing for your components.",
-      features: [
-        "Precision Drilling",
-        "Deep Hole Drilling",
-        "Counterboring",
-        "Countersinking",
-        "Reaming Operations",
-      ],
-      image: drillingImage,
-    },
-    {
-      title: "Metal Cutting",
-      description: "Industrial cutting solutions for all types of metals. From sheet metal to heavy steel sections, we provide clean, accurate cuts for your fabrication needs.",
-      features: [
-        "Plasma Cutting",
-        "Oxy-Fuel Cutting",
-        "Band Saw Cutting",
-        "Sheet Metal Cutting",
-        "Profile Cutting",
-      ],
-      image: cuttingImage,
-    },
-  ];
-
-  const additionalServices = [
-    "Custom Metal Fabrication",
-    "Welding & Assembly",
-    "Surface Treatment",
-    "Quality Inspection",
-    "Prototype Development",
-    "Reverse Engineering",
-  ];
-
-  return (
-    <>
-      <Helmet>
-        <title>Services | Sharda Engineering Works - Precision Machining Solutions</title>
-        <meta
-          name="description"
-          content="Explore our comprehensive machining services including lathe work, milling, drilling, cutting, and custom metal fabrication. Quality engineering solutions for all industries."
-        />
-      </Helmet>
-
-      <Header />
-
-      <main className="pt-20">
-        {/* Hero Section */}
-        <section className="py-24 bg-gradient-hero relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-glow opacity-50" />
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="max-w-3xl">
-              <span className="text-accent uppercase tracking-widest text-sm font-medium">
-                What We Offer
+const Services = () => (
+  <SiteLayout
+    title="Services"
+    description="Lathe work, CNC milling, drilling, cutting and fabrication. Capacities, tolerances and materials for each process."
+  >
+    <PageIntro
+      index="03"
+      label="Services"
+      title="Machining and fabrication, to drawing."
+      lede="Send us a drawing, a sketch with dimensions or the old part. We work in mild steel, alloy steel, stainless, aluminium, brass and cast iron."
+      aside={
+        <nav aria-label="Services on this page" className="border-t border-ink">
+          {services.map((s, i) => (
+            <Link
+              key={s.slug}
+              to={{ hash: s.slug }}
+              className="flex items-center justify-between border-b border-rule py-3 text-[0.95rem] text-steel transition-colors hover:text-ink"
+            >
+              <span>
+                <span className="label mr-3">{String(i + 1).padStart(2, "0")}</span>
+                {s.title}
               </span>
-              <h1 className="font-display text-5xl md:text-6xl lg:text-7xl mt-4 mb-6 text-foreground">
-                OUR<br />
-                <span className="text-gradient-accent">SERVICES</span>
-              </h1>
-              <p className="text-muted-foreground text-xl leading-relaxed">
-                Comprehensive precision machining solutions tailored to meet your 
-                exact specifications. From single prototypes to large production runs.
-              </p>
+              <span aria-hidden="true">↓</span>
+            </Link>
+          ))}
+        </nav>
+      }
+    />
+
+    {services.map((s, i) => (
+      <section key={s.slug} id={s.slug} className="border-b border-rule py-16 md:py-24">
+        <div className="container grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <figure className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-2 lg:col-start-8" : ""}`}>
+            <div className="photo aspect-[4/3] lg:aspect-square">
+              <img src={s.image} alt={s.title} loading="lazy" />
             </div>
-          </div>
-        </section>
+          </figure>
 
-        {/* Services List */}
-        <section className="py-24 bg-background">
-          <div className="container mx-auto px-4">
-            <div className="space-y-24">
-              {services.map((service, index) => (
-                <div
-                  key={index}
-                  className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${
-                    index % 2 === 1 ? "lg:flex-row-reverse" : ""
-                  }`}
-                >
-                  <div className={index % 2 === 1 ? "lg:order-2" : ""}>
-                    <div className="relative rounded-lg overflow-hidden">
-                      <img
-                        src={service.image}
-                        alt={service.title}
-                        className="w-full h-[400px] object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-                    </div>
-                  </div>
+          <div className={`lg:col-span-7 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+            <p className="label mb-4">
+              <span className="text-signal">{String(i + 1).padStart(2, "0")}</span> / {String(services.length).padStart(2, "0")}
+            </p>
+            <h2 className="text-[2.1rem] font-bold leading-[1.05] md:text-[2.75rem]">{s.title}</h2>
+            <p className="mt-5 max-w-[58ch] text-[1.05rem] leading-relaxed text-steel">{s.description}</p>
 
-                  <div className={index % 2 === 1 ? "lg:order-1" : ""}>
-                    <h2 className="font-display text-4xl mb-6 text-foreground">
-                      {service.title.toUpperCase()}
-                    </h2>
-                    <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-                      {service.description}
-                    </p>
-                    <ul className="space-y-3 mb-8">
-                      {service.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-center gap-3">
-                          <div className="w-2 h-2 bg-accent rounded-full" />
-                          <span className="text-foreground">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <Link to="/contact">
-                      <Button variant="accent">
-                        Get a Quote
-                        <ArrowRight className="w-4 h-4" />
-                      </Button>
-                    </Link>
-                  </div>
+            <dl className="mt-10 grid grid-cols-3 border-y border-ink">
+              {s.specs.map((spec, j) => (
+                <div key={spec.label} className={`py-4 ${j > 0 ? "border-l border-rule pl-4" : ""}`}>
+                  <dt className="label">{spec.label}</dt>
+                  <dd className="mt-1.5 font-mono text-[0.92rem] text-ink md:text-[1rem]">{spec.value}</dd>
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
+            </dl>
 
-        {/* Additional Services */}
-        <section className="py-24 bg-navy">
-          <div className="container mx-auto px-4">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-accent uppercase tracking-widest text-sm font-medium">
-                More Solutions
-              </span>
-              <h2 className="font-display text-4xl md:text-5xl mt-4 text-foreground">
-                ADDITIONAL SERVICES
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              {additionalServices.map((service, index) => (
-                <Card key={index} variant="industrial" className="p-6 text-center">
-                  <CardContent className="p-0">
-                    <span className="text-foreground text-sm font-medium">
-                      {service}
-                    </span>
-                  </CardContent>
-                </Card>
+            <h3 className="label mb-3 mt-10">Operations</h3>
+            <ul className="grid gap-x-8 sm:grid-cols-2">
+              {s.operations.map((op) => (
+                <li key={op} className="flex items-center gap-3 border-b border-rule py-2.5 text-[0.97rem]">
+                  <span className="h-px w-3 bg-ink" />
+                  {op}
+                </li>
               ))}
-            </div>
+            </ul>
+
+            <Link
+              to={`/contact?service=${s.slug}#enquiry`}
+              className="link mt-10 inline-flex items-center gap-2 font-medium text-ink">
+              Ask about {s.title.toLowerCase()} <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-        </section>
+        </div>
+      </section>
+    ))}
 
-        <CTASection />
-      </main>
+    <section className="py-20 md:py-24">
+      <div className="container grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <p className="label mb-5">Also</p>
+          <h2 className="text-[1.9rem] font-bold leading-tight md:text-[2.25rem]">Other work we take on</h2>
+        </div>
+        <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
+          {otherServices.map((item) => (
+            <li key={item} className="border-b border-rule py-4 text-[1.02rem] first:border-t sm:[&:nth-child(2)]:border-t">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
 
-      <Footer />
-      <WhatsAppButton />
-    </>
-  );
-};
+    <EnquiryBand />
+  </SiteLayout>
+);
 
 export default Services;

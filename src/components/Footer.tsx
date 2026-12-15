@@ -1,113 +1,95 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { company, navLinks, services } from "@/data/site";
+import Logo from "@/components/Logo";
 
 const Footer = () => {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="bg-navy-deep border-t border-border">
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Company Info */}
-          <div>
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-accent rounded-lg flex items-center justify-center">
-                <span className="font-display text-2xl text-accent-foreground">S</span>
-              </div>
-              <div>
-                <h3 className="font-display text-lg tracking-wider text-foreground">
-                  SHARDA ENGINEERING
-                </h3>
-                <p className="text-xs text-muted-foreground tracking-widest uppercase">
-                  Works
-                </p>
-              </div>
-            </div>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              Trusted precision machining partner since 1995. Delivering excellence in 
-              lathe work, milling, and custom metal fabrication for industries across India.
+    <footer className="bg-ink text-paper/75">
+      <div className="container pb-10 pt-16 md:pt-20">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <Logo inverted />
+            <p className="mt-6 max-w-xs text-[0.94rem] leading-relaxed">
+              {company.tagline}. Job-work machining and fabrication for industry in and around Nagpur.
+              Founded by {company.founder}.
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-display text-lg tracking-wider mb-6 text-foreground">Quick Links</h4>
-            <ul className="space-y-3">
-              {["Home", "About Us", "Services", "Machines", "Contact"].map((link) => (
-                <li key={link}>
-                  <Link
-                    to={link === "Home" ? "/" : `/${link.toLowerCase().replace(" ", "-").replace("-us", "")}`}
-                    className="text-muted-foreground hover:text-accent transition-colors text-sm"
-                  >
-                    {link}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-[1fr_1.35fr_1fr_0.6fr] md:col-span-8">
+            <FooterCol title="Workshop">
+              <address className="not-italic leading-relaxed">
+                {company.address.line1}
+                <br />
+                {company.address.city} {company.address.pin}
+                <br />
+                {company.address.state}
+              </address>
+              <a href={company.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-paper hover:underline">
+                Directions ↗
+              </a>
+            </FooterCol>
 
-          {/* Services */}
-          <div>
-            <h4 className="font-display text-lg tracking-wider mb-6 text-foreground">Our Services</h4>
-            <ul className="space-y-3">
-              {[
-                "Lathe Machine Work",
-                "Milling Operations",
-                "Drilling Services",
-                "Metal Cutting",
-                "Custom Fabrication",
-              ].map((service) => (
-                <li key={service}>
-                  <span className="text-muted-foreground text-sm">{service}</span>
+            <FooterCol title="Contact">
+              <ul className="space-y-2">
+                <li>
+                  <a href={`tel:${company.phone.tel}`} className="text-paper hover:underline">
+                    {company.phone.display}
+                  </a>
                 </li>
-              ))}
-            </ul>
-          </div>
+                <li>
+                  <a href={`mailto:${company.email}`} className="hover:text-paper [overflow-wrap:anywhere]">
+                    {company.email}
+                  </a>
+                </li>
+              </ul>
+            </FooterCol>
 
-          {/* Contact Info */}
-          <div>
-            <h4 className="font-display text-lg tracking-wider mb-6 text-foreground">Contact Us</h4>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                <span className="text-muted-foreground text-sm">
-                  Industrial Area, Sector 5,<br />
-                  New Delhi - 110001, India
-                </span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="w-5 h-5 text-accent shrink-0" />
-                <a href="tel:+919876543210" className="text-muted-foreground hover:text-accent text-sm transition-colors">
-                  +91 98765 43210
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <Mail className="w-5 h-5 text-accent shrink-0" />
-                <a href="mailto:info@shardaengineering.com" className="text-muted-foreground hover:text-accent text-sm transition-colors">
-                  info@shardaengineering.com
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <Clock className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                <span className="text-muted-foreground text-sm">
-                  Mon - Sat: 9:00 AM - 6:00 PM<br />
-                  Sunday: Closed
-                </span>
-              </li>
-            </ul>
+            <FooterCol title="Services">
+              <ul className="space-y-2">
+                {services.map((s) => (
+                  <li key={s.slug}>
+                    <Link to={`/services#${s.slug}`} className="hover:text-paper">
+                      {s.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </FooterCol>
+
+            <FooterCol title="Site">
+              <ul className="space-y-2">
+                {navLinks.map((l) => (
+                  <li key={l.path}>
+                    <Link to={l.path} className="hover:text-paper">
+                      {l.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </FooterCol>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} Sharda Engineering Works. All rights reserved.
-          </p>
-          <p className="text-muted-foreground text-sm">
-            Crafted with precision in India
-          </p>
+        <div className="mt-16 flex flex-col gap-3 pb-14 sm:pb-0 sm:pr-36 border-t border-paper/15 pt-6 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-paper/50 sm:flex-row sm:items-center sm:justify-between">
+          <span>
+            © {year} {company.name}
+          </span>
+          <span>
+            {company.hours.map((h) => `${h.days} ${h.time}`).join(" · ")}
+          </span>
         </div>
       </div>
     </footer>
   );
 };
+
+const FooterCol = ({ title, children }: { title: string; children: React.ReactNode }) => (
+  <div className="text-[0.9rem]">
+    <h2 className="mb-4 font-mono text-[0.7rem] font-normal uppercase tracking-[0.08em] text-paper/45">{title}</h2>
+    {children}
+  </div>
+);
 
 export default Footer;

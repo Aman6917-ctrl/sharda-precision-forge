@@ -1,49 +1,45 @@
-# Sharda Precision Hub
+# Sharda Engineering Works
 
-Create a professional industrial website for a mechanical workshop named 
-"Sharda Engineering Works".
+Website for Sharda Engineering Works — engineers, contractors & manufacturers.
+Job-work machining and fabrication at P-14/4, M.I.D.C., Nagpur 440028.
 
-Business type: Precision machining workshop  
-Services: Lathe machine work, milling, drilling, cutting, custom metal fabrication  
-Target customers: Manufacturing industries, automobile workshops, construction companies  
+Pages: Home, About, Services, Machines, Contact.
 
-Website pages required:
-Home, About Us, Services, Machines, Contact Us
+## Stack
 
-Design style:
-Industrial, clean, professional
-Colors: Dark blue, grey, white
-Fonts: Modern sans-serif
+- React 18 + TypeScript, built with Vite
+- Tailwind CSS
+- React Router for pages, react-helmet-async for page titles and meta tags
 
-Include:
-Hero section with machinery images
-Service cards
-Contact form
-WhatsApp call button
-Mobile responsive layout
+## Running locally
 
-Tone: Professional and trustworthy
-Location: India
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://sharda-precision-forge.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/05ba2f6a-97ec-4bc2-9d08-179aae7c073a).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Needs Node.js 18 or newer.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+npm install
+npm run dev      # http://localhost:8080
 ```
+
+Other scripts:
+
+```sh
+npm run build    # production build into dist/
+npm run preview  # serve the production build locally
+npm run lint
+```
+
+## Editing content
+
+All business details — phone, address, founder, services, machine list, process steps —
+live in one file: [`src/data/site.ts`](src/data/site.ts). Change them there and every page updates.
+
+Photos are in `src/assets/`. To use real workshop photos, replace the files keeping the same names.
+
+## Deploying
+
+`npm run build` produces a static site in `dist/`. Every page is served by `index.html`, so the host
+must send unknown paths to it:
+
+- **Netlify** — handled by `public/_redirects`
+- **Vercel** — handled by `vercel.json`
+- **Other hosts** — add a rewrite of all paths to `/index.html`

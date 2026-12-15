@@ -1,279 +1,221 @@
-import { useState } from "react";
-import { Helmet } from "react-helmet-async";
-import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import SiteLayout from "@/components/SiteLayout";
+import PageIntro from "@/components/PageIntro";
+import { company, getService, services, whatsappLink } from "@/data/site";
+
+type FormState = {
+  name: string;
+  company: string;
+  phone: string;
+  email: string;
+  service: string;
+  quantity: string;
+  message: string;
+};
+
+const emptyForm: FormState = {
+  name: "",
+  company: "",
+  phone: "",
+  email: "",
+  service: "",
+  quantity: "",
+  message: "",
+};
+
+/** Turns the form into a plain-text enquiry, used for both WhatsApp and email. */
+const composeEnquiry = (f: FormState) => {
+  const lines = [`Enquiry from ${f.name}${f.company ? `, ${f.company}` : ""}`];
+  const service = getService(f.service);
+  if (service) lines.push(`Work: ${service.title}`);
+  if (f.quantity) lines.push(`Quantity: ${f.quantity}`);
+  lines.push("", f.message.trim(), "", `Phone: ${f.phone}`);
+  if (f.email) lines.push(`Email: ${f.email}`);
+  return lines.join("\n");
+};
 
 const Contact = () => {
-  const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    company: "",
-    message: "",
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [searchParams] = useSearchParams();
+  // ?service=milling (from the Services / Machines pages) preselects the type of work.
+  const requestedService = getService(searchParams.get("service"))?.slug ?? "";
+  const [form, setForm] = useState<FormState>({ ...emptyForm, service: requestedService });
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  useEffect(() => {
+    if (requestedService) setForm((f) => ({ ...f, service: requestedService }));
+  }, [requestedService]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const update = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+
+  const sendWhatsApp = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for contacting us. We'll get back to you shortly.",
-    });
-
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      company: "",
-      message: "",
-    });
-    setIsSubmitting(false);
+    window.open(whatsappLink(composeEnquiry(form)), "_blank", "noopener,noreferrer");
   };
 
-  const contactInfo = [
-    {
-      icon: Phone,
-      title: "Phone",
-      details: ["+91 98765 43210", "+91 11 2345 6789"],
-      action: "tel:+919876543210",
-    },
-    {
-      icon: Mail,
-      title: "Email",
-      details: ["info@shardaengineering.com", "sales@shardaengineering.com"],
-      action: "mailto:info@shardaengineering.com",
-    },
-    {
-      icon: MapPin,
-      title: "Address",
-      details: ["Industrial Area, Sector 5", "New Delhi - 110001, India"],
-      action: "https://maps.google.com",
-    },
-    {
-      icon: Clock,
-      title: "Working Hours",
-      details: ["Mon - Sat: 9:00 AM - 6:00 PM", "Sunday: Closed"],
-      action: null,
-    },
-  ];
+  const sendEmail = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const formEl = e.currentTarget.form;
+    if (formEl && !formEl.reportValidity()) return;
+    const subject = encodeURIComponent(`Enquiry — ${getService(form.service)?.title ?? "machining"} — ${form.name}`);
+    window.location.href = `mailto:${company.salesEmail}?subject=${subject}&body=${encodeURIComponent(composeEnquiry(form))}`;
+  };
 
   return (
-    <>
-      <Helmet>
-        <title>Contact Us | Sharda Engineering Works - Get a Quote Today</title>
-        <meta
-          name="description"
-          content="Contact Sharda Engineering Works for precision machining services. Get a free quote for lathe work, milling, drilling, and custom metal fabrication. Located in New Delhi, India."
-        />
-      </Helmet>
+    <SiteLayout
+      title="Contact"
+      description={`Request a quote for machining or fabrication. Call ${company.phone.display}, WhatsApp, or visit the workshop in ${company.address.line1}, ${company.address.city}.`}
+    >
+      <PageIntro
+        index="05"
+        label="Contact"
+        title="Send us the job."
+        lede="A drawing is best, but a photo of the part with a few dimensions is enough to get started. We reply the same working day."
+      />
 
-      <Header />
+      <section className="py-16 md:py-24">
+        <div className="container grid gap-16 lg:grid-cols-12">
+          {/* Form */}
+          <form id="enquiry" onSubmit={sendWhatsApp} className="lg:col-span-7">
+            <h2 className="text-[1.6rem] font-bold">Enquiry</h2>
+            <p className="mt-2 text-[0.95rem] text-steel">
+              Fields marked <span className="text-signal">*</span> are required. Drawings can be attached once the
+              chat or email opens.
+            </p>
 
-      <main className="pt-20">
-        {/* Hero Section */}
-        <section className="py-24 bg-gradient-hero relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-glow opacity-50" />
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="max-w-3xl">
-              <span className="text-accent uppercase tracking-widest text-sm font-medium">
-                Get In Touch
-              </span>
-              <h1 className="font-display text-5xl md:text-6xl lg:text-7xl mt-4 mb-6 text-foreground">
-                CONTACT<br />
-                <span className="text-gradient-accent">US</span>
-              </h1>
-              <p className="text-muted-foreground text-xl leading-relaxed">
-                Ready to discuss your project? Get in touch with our team for 
-                a free consultation and quote.
-              </p>
-            </div>
-          </div>
-        </section>
+            <div className="mt-10 grid gap-x-6 gap-y-6 sm:grid-cols-2">
+              <Field label="Your name" name="name" required value={form.name} onChange={update} autoComplete="name" />
+              <Field label="Company" name="company" value={form.company} onChange={update} autoComplete="organization" />
+              <Field
+                label="Phone"
+                name="phone"
+                type="tel"
+                required
+                value={form.phone}
+                onChange={update}
+                autoComplete="tel"
+                inputMode="tel"
+                placeholder="+91"
+              />
+              <Field label="Email" name="email" type="email" value={form.email} onChange={update} autoComplete="email" />
 
-        {/* Contact Section */}
-        <section className="py-24 bg-background">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-              {/* Contact Form */}
               <div>
-                <h2 className="font-display text-3xl mb-6 text-foreground">
-                  SEND US A MESSAGE
-                </h2>
-                <p className="text-muted-foreground mb-8">
-                  Fill out the form below and we'll get back to you within 24 hours.
-                </p>
-
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="text-sm text-muted-foreground block mb-2">
-                        Full Name *
-                      </label>
-                      <Input
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                        placeholder="Your name"
-                        className="bg-secondary border-border"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm text-muted-foreground block mb-2">
-                        Email Address *
-                      </label>
-                      <Input
-                        name="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        placeholder="your@email.com"
-                        className="bg-secondary border-border"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="text-sm text-muted-foreground block mb-2">
-                        Phone Number
-                      </label>
-                      <Input
-                        name="phone"
-                        type="tel"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        placeholder="+91 98765 43210"
-                        className="bg-secondary border-border"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm text-muted-foreground block mb-2">
-                        Company Name
-                      </label>
-                      <Input
-                        name="company"
-                        value={formData.company}
-                        onChange={handleChange}
-                        placeholder="Your company"
-                        className="bg-secondary border-border"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="text-sm text-muted-foreground block mb-2">
-                      Your Message *
-                    </label>
-                    <Textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      placeholder="Describe your project requirements..."
-                      rows={6}
-                      className="bg-secondary border-border resize-none"
-                    />
-                  </div>
-
-                  <Button
-                    type="submit"
-                    variant="accent"
-                    size="lg"
-                    disabled={isSubmitting}
-                    className="w-full md:w-auto"
-                  >
-                    {isSubmitting ? "Sending..." : "Send Message"}
-                    <Send className="w-4 h-4" />
-                  </Button>
-                </form>
-              </div>
-
-              {/* Contact Info */}
-              <div>
-                <h2 className="font-display text-3xl mb-6 text-foreground">
-                  CONTACT INFORMATION
-                </h2>
-                <p className="text-muted-foreground mb-8">
-                  We're here to help. Reach out through any of these channels.
-                </p>
-
-                <div className="space-y-6">
-                  {contactInfo.map((item, index) => (
-                    <Card key={index} variant="industrial" className="p-6">
-                      <CardContent className="p-0 flex items-start gap-4">
-                        <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center shrink-0">
-                          <item.icon className="w-6 h-6 text-accent" />
-                        </div>
-                        <div>
-                          <h3 className="font-display text-lg text-foreground mb-2">
-                            {item.title}
-                          </h3>
-                          {item.details.map((detail, idx) => (
-                            <p key={idx} className="text-muted-foreground text-sm">
-                              {item.action && idx === 0 ? (
-                                <a
-                                  href={item.action}
-                                  className="hover:text-accent transition-colors"
-                                  target={item.action.startsWith("http") ? "_blank" : undefined}
-                                  rel={item.action.startsWith("http") ? "noopener noreferrer" : undefined}
-                                >
-                                  {detail}
-                                </a>
-                              ) : (
-                                detail
-                              )}
-                            </p>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
+                <label htmlFor="service" className="label mb-2 block">
+                  Type of work
+                </label>
+                <select id="service" name="service" value={form.service} onChange={update} className="field appearance-none bg-[length:12px] bg-[right_0.9rem_center] bg-no-repeat pr-10" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23525c69' stroke-width='1.5'/%3E%3C/svg%3E\")" }}>
+                  <option value="">Not sure / several</option>
+                  {services.map((s) => (
+                    <option key={s.slug} value={s.slug}>
+                      {s.title}
+                    </option>
                   ))}
-                </div>
+                </select>
+              </div>
+              <Field label="Quantity" name="quantity" value={form.quantity} onChange={update} placeholder="e.g. 50 pcs" />
 
-                {/* Map Placeholder */}
-                <div className="mt-8 rounded-lg overflow-hidden border border-border">
-                  <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.89796785025!2d77.04417396940858!3d28.527554409079375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5b347eb62d%3A0x37205b715389640!2sDelhi!5e0!3m2!1sen!2sin!4v1703859321408!5m2!1sen!2sin"
-                    width="100%"
-                    height="300"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title="Sharda Engineering Works Location"
-                  />
-                </div>
+              <div className="sm:col-span-2">
+                <label htmlFor="message" className="label mb-2 block">
+                  Job details <span className="text-signal">*</span>
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows={6}
+                  value={form.message}
+                  onChange={update}
+                  placeholder="Part, material, key dimensions or tolerances, and when you need it."
+                  className="field resize-y"
+                />
               </div>
             </div>
-          </div>
-        </section>
-      </main>
 
-      <Footer />
-      <WhatsAppButton />
-    </>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <button type="submit" className="btn btn-primary">
+                Send on WhatsApp
+              </button>
+              <button type="button" onClick={sendEmail} className="btn btn-outline">
+                Send by email
+              </button>
+            </div>
+          </form>
+
+          {/* Details */}
+          <aside className="lg:col-span-5">
+            <dl className="border-t border-ink">
+              <Detail term="Phone">
+                <a href={`tel:${company.phone.tel}`} className="link block text-ink">
+                  {company.phone.display}
+                </a>
+              </Detail>
+              <Detail term="Email">
+                <a href={`mailto:${company.email}`} className="link block break-all text-ink">
+                  {company.email}
+                </a>
+                <a href={`mailto:${company.salesEmail}`} className="mt-1 block break-all text-steel hover:text-ink">
+                  {company.salesEmail} (quotes)
+                </a>
+              </Detail>
+              <Detail term="Workshop">
+                <address className="not-italic text-ink">
+                  {company.name}
+                  <br />
+                  {company.address.line1}
+                  <br />
+                  {company.address.city} {company.address.pin}, {company.address.state}
+                </address>
+                <a href={company.mapsUrl} target="_blank" rel="noopener noreferrer" className="link mt-2 inline-block text-ink">
+                  Open in Google Maps ↗
+                </a>
+              </Detail>
+              <Detail term="Hours">
+                <table className="w-full max-w-xs">
+                  <tbody>
+                    {company.hours.map((h) => (
+                      <tr key={h.days}>
+                        <th scope="row" className="py-0.5 pr-6 text-left font-normal text-steel">
+                          {h.days}
+                        </th>
+                        <td className="py-0.5 font-mono text-[0.92rem] text-ink">{h.time}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </Detail>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section className="border-t border-rule">
+        <iframe
+          src={`https://www.google.com/maps?q=${encodeURIComponent(company.mapsQuery)}&output=embed`}
+          className="block h-[380px] w-full grayscale-[0.6]"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          title={`Map showing ${company.name}`}
+        />
+      </section>
+    </SiteLayout>
   );
 };
+
+type FieldProps = React.InputHTMLAttributes<HTMLInputElement> & { label: string; name: string };
+
+const Field = ({ label, name, required, ...rest }: FieldProps) => (
+  <div>
+    <label htmlFor={name} className="label mb-2 block">
+      {label} {required && <span className="text-signal">*</span>}
+    </label>
+    <input id={name} name={name} required={required} className="field" {...rest} />
+  </div>
+);
+
+const Detail = ({ term, children }: { term: string; children: React.ReactNode }) => (
+  <div className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-rule py-6">
+    <dt className="label pt-1">{term}</dt>
+    <dd className="text-[0.98rem]">{children}</dd>
+  </div>
+);
 
 export default Contact;

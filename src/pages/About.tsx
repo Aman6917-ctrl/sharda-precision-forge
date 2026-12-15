@@ -1,191 +1,145 @@
-import { Helmet } from "react-helmet-async";
-import { Target, Eye, Users, Award, Shield, Clock } from "lucide-react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
-import CTASection from "@/components/CTASection";
-import { Card, CardContent } from "@/components/ui/card";
+import SiteLayout from "@/components/SiteLayout";
+import PageIntro from "@/components/PageIntro";
+import EnquiryBand from "@/components/EnquiryBand";
+import { company, inspectionTools, yearsInBusiness } from "@/data/site";
 import workshopImage from "@/assets/workshop-interior.jpg";
 
-const About = () => {
-  const values = [
-    {
-      icon: Award,
-      title: "Quality First",
-      description: "Every component we produce meets the highest standards of precision and durability.",
-    },
-    {
-      icon: Clock,
-      title: "On-Time Delivery",
-      description: "We understand your deadlines and ensure timely completion of every project.",
-    },
-    {
-      icon: Users,
-      title: "Expert Team",
-      description: "Our skilled technicians bring decades of combined experience to every job.",
-    },
-    {
-      icon: Shield,
-      title: "Reliability",
-      description: "Count on us for consistent quality and dependable service, every single time.",
-    },
-  ];
+const orderTypes = [
+  {
+    title: "Labour only",
+    text: "You send the material — bar, plate, blocks or castings — and we charge only for the machining. Common for plants that keep their own stock.",
+  },
+  {
+    title: "With material",
+    text: "We buy the material, machine the part and quote one price. Easiest for one-off parts, replacements and small batches.",
+  },
+];
 
-  return (
-    <>
-      <Helmet>
-        <title>About Us | Sharda Engineering Works - 25+ Years of Excellence</title>
-        <meta
-          name="description"
-          content="Learn about Sharda Engineering Works, India's trusted precision machining partner since 1995. Discover our mission, values, and commitment to engineering excellence."
-        />
-      </Helmet>
+const commitments = [
+  {
+    title: "We check the first piece",
+    text: "Before a batch runs, the first part is measured against your drawing. If something is unclear, we call you — we don't guess.",
+  },
+  {
+    title: "Dates we can actually meet",
+    text: "We quote a delivery date based on what is already on the machines. If it slips, you hear it from us first.",
+  },
+  {
+    title: "Material you can trace",
+    text: "When we supply the material, we tell you the grade we are using and buy it from known stockists in Nagpur.",
+  },
+  {
+    title: "One point of contact",
+    text: "The same person handles your quote, your questions and your delivery. No call centre.",
+  },
+];
 
-      <Header />
-      
-      <main className="pt-20">
-        {/* Hero Section */}
-        <section className="py-24 bg-gradient-hero relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-glow opacity-50" />
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="max-w-3xl">
-              <span className="text-accent uppercase tracking-widest text-sm font-medium">
-                Our Story
-              </span>
-              <h1 className="font-display text-5xl md:text-6xl lg:text-7xl mt-4 mb-6 text-foreground">
-                ABOUT SHARDA<br />
-                <span className="text-gradient-accent">ENGINEERING</span>
-              </h1>
-              <p className="text-muted-foreground text-xl leading-relaxed">
-                For over 25 years, we've been the backbone of India's manufacturing 
-                industry, delivering precision machining solutions that power progress.
-              </p>
-            </div>
+const About = () => (
+  <SiteLayout
+    title="About"
+    description={`${company.name}, P-14/4 MIDC Nagpur. Founded by ${company.founder}. Job-work machining and fabrication, labour-only or with material.`}
+  >
+    <PageIntro
+      index="02"
+      label="About"
+      title={<>A job shop in Nagpur MIDC, {yearsInBusiness} years in.</>}
+      lede={`${company.name} was founded by ${company.founder}. We machine and fabricate parts for manufacturers, automobile workshops and construction companies — to a drawing, or as per sample.`}
+    />
+
+    <section className="py-20 md:py-28">
+      <div className="container grid gap-14 lg:grid-cols-12">
+        <figure className="lg:col-span-7">
+          <div className="photo aspect-[16/10]">
+            <img src={workshopImage} alt="The machining bay" loading="lazy" />
           </div>
-        </section>
+          <figcaption className="label mt-3">The machining bay</figcaption>
+        </figure>
 
-        {/* Story Section */}
-        <section className="py-24 bg-background">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="lg:col-span-5">
+          <p className="label mb-5">Founder</p>
+          <h2 className="text-[1.9rem] font-bold leading-tight md:text-[2.25rem]">{company.founder}</h2>
+          <div className="mt-6 space-y-4 text-steel">
+            <p>
+              {company.founder} set up {company.name} at {company.address.line1}, in the middle of Nagpur&apos;s
+              industrial area, to do job work for the plants and workshops around it.
+            </p>
+            <p>
+              A lot of that work arrives as a sample rather than a drawing — a worn part, a bracket, a block that
+              needs copying. We measure it, quote it and make it, whether that is one piece or a batch.
+            </p>
+            <p>
+              Questions about your job go to the people who run the machines, so you get a straight answer about
+              what is possible before any metal is cut.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Order types */}
+    <section className="border-y border-rule bg-paper-2 py-20 md:py-24">
+      <div className="container grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <p className="label mb-5">Ordering</p>
+          <h2 className="text-[1.9rem] font-bold leading-tight md:text-[2.25rem]">Two ways to quote a job</h2>
+          <p className="mt-5 max-w-[34ch] text-steel">Every quote says clearly which one it is.</p>
+        </div>
+        <div className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:col-span-8">
+          {orderTypes.map((o) => (
+            <div key={o.title} className="bg-paper p-6 md:p-8">
+              <h3 className="text-[1.35rem] font-semibold">{o.title}</h3>
+              <p className="mt-3 text-steel">{o.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Commitments */}
+    <section className="py-20 md:py-28">
+      <div className="container">
+        <p className="label mb-5">How we work</p>
+        <h2 className="max-w-[20ch] text-[1.9rem] font-bold leading-tight md:text-[2.25rem]">
+          Four things customers can hold us to
+        </h2>
+        <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
+          {commitments.map((c, i) => (
+            <div key={c.title} className="grid grid-cols-[2.5rem_1fr] border-t border-rule pt-6">
+              <span className="label pt-1.5 text-signal">{String(i + 1).padStart(2, "0")}</span>
               <div>
-                <h2 className="font-display text-4xl md:text-5xl mb-6 text-foreground">
-                  OUR JOURNEY
-                </h2>
-                <div className="space-y-6 text-muted-foreground leading-relaxed">
-                  <p>
-                    Founded in 1995, Sharda Engineering Works began as a small workshop 
-                    with a big vision: to become India's most trusted name in precision 
-                    machining. Today, we stand as a testament to that dream, serving 
-                    clients across manufacturing, automobile, and construction industries.
-                  </p>
-                  <p>
-                    Our founder, Mr. Sharda Prasad, believed that precision isn't just 
-                    about measurements—it's about understanding the client's needs and 
-                    delivering solutions that exceed expectations. This philosophy 
-                    continues to guide us today.
-                  </p>
-                  <p>
-                    Over the years, we've invested in state-of-the-art machinery, 
-                    trained world-class technicians, and built relationships that 
-                    span generations. Our workshop has grown, but our commitment to 
-                    quality remains unchanged.
-                  </p>
-                </div>
-              </div>
-              <div className="relative">
-                <img
-                  src={workshopImage}
-                  alt="Sharda Engineering Workshop"
-                  className="w-full h-[500px] object-cover rounded-lg"
-                />
-                <div className="absolute -bottom-6 -left-6 bg-accent text-accent-foreground p-6 rounded-lg shadow-accent">
-                  <div className="font-display text-5xl">1995</div>
-                  <div className="text-sm uppercase tracking-wider">Established</div>
-                </div>
+                <h3 className="text-[1.3rem] font-semibold">{c.title}</h3>
+                <p className="mt-2 text-steel">{c.text}</p>
               </div>
             </div>
-          </div>
-        </section>
+          ))}
+        </div>
+      </div>
+    </section>
 
-        {/* Mission & Vision */}
-        <section className="py-24 bg-navy">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <Card variant="industrial" className="p-8">
-                <CardContent className="p-0">
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center">
-                      <Target className="w-7 h-7 text-accent" />
-                    </div>
-                    <h3 className="font-display text-3xl text-foreground">OUR MISSION</h3>
-                  </div>
-                  <p className="text-muted-foreground leading-relaxed">
-                    To provide unparalleled precision machining services that empower 
-                    Indian industries to compete on a global scale. We strive to be 
-                    more than a vendor—we aim to be a partner in our clients' success.
-                  </p>
-                </CardContent>
-              </Card>
+    {/* Inspection */}
+    <section className="border-t border-rule py-20 md:py-24">
+      <div className="container grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="label mb-5">Inspection</p>
+          <h2 className="text-[1.9rem] font-bold leading-tight md:text-[2.25rem]">What we measure with</h2>
+          <p className="mt-5 max-w-[42ch] text-steel">
+            Instruments are calibrated every year. A dimensional report can be supplied with any batch if you ask
+            for it at the time of order.
+          </p>
+        </div>
+        <ul className="font-mono text-[0.9rem] lg:col-span-7">
+          {inspectionTools.map((tool) => (
+            <li key={tool} className="flex items-center gap-4 border-b border-rule py-3.5 first:border-t">
+              <span className="h-1.5 w-1.5 bg-ink" />
+              {tool}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
 
-              <Card variant="industrial" className="p-8">
-                <CardContent className="p-0">
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center">
-                      <Eye className="w-7 h-7 text-accent" />
-                    </div>
-                    <h3 className="font-display text-3xl text-foreground">OUR VISION</h3>
-                  </div>
-                  <p className="text-muted-foreground leading-relaxed">
-                    To be recognized as India's premier precision engineering partner, 
-                    known for innovation, reliability, and an unwavering commitment to 
-                    excellence that sets the industry benchmark.
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </section>
-
-        {/* Values */}
-        <section className="py-24 bg-background">
-          <div className="container mx-auto px-4">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-accent uppercase tracking-widest text-sm font-medium">
-                What Drives Us
-              </span>
-              <h2 className="font-display text-4xl md:text-5xl mt-4 text-foreground">
-                OUR CORE VALUES
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {values.map((value, index) => (
-                <Card key={index} variant="industrial" className="p-6 text-center">
-                  <CardContent className="p-0">
-                    <div className="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center mx-auto mb-4">
-                      <value.icon className="w-7 h-7 text-accent" />
-                    </div>
-                    <h3 className="font-display text-xl mb-3 text-foreground">
-                      {value.title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm">
-                      {value.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <CTASection />
-      </main>
-
-      <Footer />
-      <WhatsAppButton />
-    </>
-  );
-};
+    <EnquiryBand />
+  </SiteLayout>
+);
 
 export default About;
