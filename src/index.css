@@ -120,8 +120,10 @@
   .photo {
     @apply relative overflow-hidden bg-navy;
   }
+  /* The image fills the box without setting its height, so tall phone photos
+     never stretch a layout: the box's aspect ratio or grid row decides the size. */
   .photo img {
-    @apply h-full w-full object-cover;
+    @apply absolute inset-0 h-full w-full object-cover;
     filter: grayscale(1) contrast(1.08) brightness(0.92);
     mix-blend-mode: luminosity;
   }

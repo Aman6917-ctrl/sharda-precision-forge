@@ -147,9 +147,6 @@ const Contact = () => {
                 <a href={`tel:${company.phone.tel}`} className="link block text-ink">
                   {company.phone.display}
                 </a>
-                <a href={`tel:${company.altPhone.tel}`} className="link mt-1 block text-ink">
-                  {company.altPhone.display}
-                </a>
               </Detail>
               <Detail term="Email">
                 <a href={`mailto:${company.email}`} className="link block break-all text-ink">

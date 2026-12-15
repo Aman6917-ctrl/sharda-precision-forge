@@ -18,10 +18,8 @@ export const company = {
   founded: 2004,
   /** Live address of the site, no trailing slash. Used for canonical links and search data. */
   siteUrl: "https://shardaengineeringworks.store",
-  phone: { display: "+91 98819 24728", tel: "+919881924728" },
-  /** Second line for calls. WhatsApp stays on the main number. */
-  altPhone: { display: "+91 95458 99711", tel: "+919545899711" },
-  whatsapp: "919881924728",
+  phone: { display: "+91 95458 99711", tel: "+919545899711" },
+  whatsapp: "919545899711",
   email: "info@shardaengineeringworks.store",
   address: {
     line1: "P-14/4, M.I.D.C.",

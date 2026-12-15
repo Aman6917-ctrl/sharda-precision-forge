@@ -39,11 +39,6 @@ const Footer = () => {
                   </a>
                 </li>
                 <li>
-                  <a href={`tel:${company.altPhone.tel}`} className="text-paper hover:underline">
-                    {company.altPhone.display}
-                  </a>
-                </li>
-                <li>
                   <a href={`mailto:${company.email}`} className="hover:text-paper [overflow-wrap:anywhere]">
                     {company.email}
                   </a>

@@ -50,7 +50,7 @@ const About = () => (
       <div className="container grid gap-14 lg:grid-cols-12">
         <figure className="lg:col-span-7">
           <div className="photo aspect-[16/10]">
-            <img src={workshopImage} alt="Lathe in the machining bay, with the day's diya lit" loading="lazy" />
+            <img src={workshopImage} alt="Lathe in the machining bay, with the day's diya lit" loading="lazy" className="object-[center_38%]" />
           </div>
           <figcaption className="label mt-3">The machining bay</figcaption>
         </figure>
