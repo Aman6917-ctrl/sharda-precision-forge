@@ -34,8 +34,11 @@ const EnquiryBand = () => (
         <div>
           <dt className="label mb-1.5 text-paper/45">Phone</dt>
           <dd>
-            <a href={`tel:${company.phone.tel}`} className="hover:underline">
+            <a href={`tel:${company.phone.tel}`} className="block hover:underline">
               {company.phone.display}
+            </a>
+            <a href={`tel:${company.altPhone.tel}`} className="block hover:underline">
+              {company.altPhone.display}
             </a>
           </dd>
         </div>

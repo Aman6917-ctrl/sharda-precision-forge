@@ -57,7 +57,7 @@ const Contact = () => {
     const formEl = e.currentTarget.form;
     if (formEl && !formEl.reportValidity()) return;
     const subject = encodeURIComponent(`Enquiry — ${getService(form.service)?.title ?? "machining"} — ${form.name}`);
-    window.location.href = `mailto:${company.salesEmail}?subject=${subject}&body=${encodeURIComponent(composeEnquiry(form))}`;
+    window.location.href = `mailto:${company.email}?subject=${subject}&body=${encodeURIComponent(composeEnquiry(form))}`;
   };
 
   return (
@@ -147,13 +147,13 @@ const Contact = () => {
                 <a href={`tel:${company.phone.tel}`} className="link block text-ink">
                   {company.phone.display}
                 </a>
+                <a href={`tel:${company.altPhone.tel}`} className="link mt-1 block text-ink">
+                  {company.altPhone.display}
+                </a>
               </Detail>
               <Detail term="Email">
                 <a href={`mailto:${company.email}`} className="link block break-all text-ink">
                   {company.email}
-                </a>
-                <a href={`mailto:${company.salesEmail}`} className="mt-1 block break-all text-steel hover:text-ink">
-                  {company.salesEmail} (quotes)
                 </a>
               </Detail>
               <Detail term="Workshop">

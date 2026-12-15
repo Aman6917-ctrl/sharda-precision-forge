@@ -2,6 +2,9 @@ import latheImage from "@/assets/lathe-machine.jpg";
 import millingImage from "@/assets/milling-machine.jpg";
 import drillingImage from "@/assets/drilling-machine.jpg";
 import cuttingImage from "@/assets/cutting-machine.jpg";
+// Photos from our own workshop
+import shopLatheImage from "@/assets/shop-lathe.jpg";
+import shopBandSawImage from "@/assets/shop-band-saw.jpg";
 
 /**
  * Single source of truth for business details.
@@ -16,9 +19,10 @@ export const company = {
   /** Live address of the site, no trailing slash. Used for canonical links and search data. */
   siteUrl: "https://shardaengineeringworks.store",
   phone: { display: "+91 98819 24728", tel: "+919881924728" },
+  /** Second line for calls. WhatsApp stays on the main number. */
+  altPhone: { display: "+91 95458 99711", tel: "+919545899711" },
   whatsapp: "919881924728",
   email: "info@shardaengineeringworks.store",
-  salesEmail: "sales@shardaengineeringworks.store",
   address: {
     line1: "P-14/4, M.I.D.C.",
     city: "Nagpur",
@@ -75,7 +79,7 @@ export const services: Service[] = [
       { label: "Length, manual", value: "1,500 mm" },
       { label: "Tolerance", value: "± 0.01 mm" },
     ],
-    image: latheImage,
+    image: shopLatheImage,
   },
   {
     slug: "milling",
@@ -135,7 +139,7 @@ export const services: Service[] = [
       { label: "Plate (gas)", value: "up to 100 mm" },
       { label: "Materials", value: "MS, SS, Al, brass" },
     ],
-    image: cuttingImage,
+    image: shopBandSawImage,
   },
 ];
 

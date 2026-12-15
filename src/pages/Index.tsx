@@ -3,8 +3,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
 import EnquiryBand from "@/components/EnquiryBand";
 import { company, industries, process, services, yearsInBusiness } from "@/data/site";
-import heroImage from "@/assets/hero-machinery.jpg";
-import workshopImage from "@/assets/workshop-interior.jpg";
+import heroImage from "@/assets/shop-lathe-bay.jpg";
+import workshopImage from "@/assets/shop-floor.jpg";
 
 const facts = [
   { value: String(company.founded), label: "In business since" },
@@ -42,9 +42,9 @@ const Index = () => (
 
         <figure className="lg:col-span-6">
           <div className="photo aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[460px]">
-            <img src={heroImage} alt="CNC lathe facing a steel flange" />
+            <img src={heroImage} alt="Heavy-duty lathes and bar stock on the shop floor at P-14/4 MIDC, Nagpur" />
           </div>
-          <figcaption className="label mt-3">Fig. 1 — Facing a flange on the CNC lathe</figcaption>
+          <figcaption className="label mt-3">Fig. 1 — The lathe bay, P-14/4 MIDC</figcaption>
         </figure>
       </div>
 
@@ -117,7 +117,7 @@ const Index = () => (
     <section className="border-y border-rule bg-paper-2">
       <div className="grid lg:grid-cols-2">
         <div className="photo aspect-[16/10] lg:aspect-auto lg:min-h-[560px]">
-          <img src={workshopImage} alt="Machining centres and work benches on the shop floor" loading="lazy" />
+          <img src={workshopImage} alt="Band saw, lathes and bench grinder on the shop floor" loading="lazy" />
         </div>
         <div className="flex items-center px-5 py-16 md:px-12 lg:px-16 xl:px-24">
           <div className="max-w-[34rem]">

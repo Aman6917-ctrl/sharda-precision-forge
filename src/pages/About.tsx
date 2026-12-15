@@ -2,7 +2,7 @@ import SiteLayout from "@/components/SiteLayout";
 import PageIntro from "@/components/PageIntro";
 import EnquiryBand from "@/components/EnquiryBand";
 import { company, inspectionTools, yearsInBusiness } from "@/data/site";
-import workshopImage from "@/assets/workshop-interior.jpg";
+import workshopImage from "@/assets/shop-lathe.jpg";
 
 const orderTypes = [
   {
@@ -50,7 +50,7 @@ const About = () => (
       <div className="container grid gap-14 lg:grid-cols-12">
         <figure className="lg:col-span-7">
           <div className="photo aspect-[16/10]">
-            <img src={workshopImage} alt="The machining bay" loading="lazy" />
+            <img src={workshopImage} alt="Lathe in the machining bay, with the day's diya lit" loading="lazy" />
           </div>
           <figcaption className="label mt-3">The machining bay</figcaption>
         </figure>
